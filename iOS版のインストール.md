@@ -82,7 +82,7 @@ PC に iLoader をインストールします。入手先: https://github.com/na
 
 ### A-3. SideStore の接続設定を変える
 
-SideStore を開き、**Settings → Connection Config → Tunnel IP** を **`10.7.0.0/32`** に変えます。
+LiveContainer を開き、**Apps** ページ左上の **SideStore** ボタンから SideStore を開きます。**Settings → Connection Config → Tunnel IP** を **`10.7.0.0/32`** に変えます。
 
 - 既定のままだと Refresh が通りません(Health Check の **Ping** で止まります)。
 
@@ -120,7 +120,24 @@ Apple のサーバーが返す 503 と、`sidestore.io` 系のサーバーの重
 > - Anisette Client Configuration の **Reset to Defaults** は押さないでください。`macOS;` に戻って 503 になります。
 > - サインインの失敗を何度も繰り返さないでください。失敗するたびに Apple へリクエストが送られます。
 
-### A-5. ふたばビューア改を入れる
+### A-5. 証明書を LiveContainer に取り込む
+
+**このステップを行わないと JIT-Less が動かず、LiveContainer に入れたアプリ(ふたばビューア改)が起動できません。** A-4 の Refresh が通ったあとに行います。
+
+1. SideStore を終了して LiveContainer に戻ります(SideStore の Apps ページにある終了アイコンを押すか、App スイッチャーで終了して LiveContainer を開き直す)。
+2. LiveContainer の **Settings** で **Import Certificate from SideStore** を押し、**OK** を押します。
+3. ボタンが **Remove Certificate** に変われば取り込めています。**JIT-Less Mode Diagnose** で、設定が正しいか確かめられます。
+
+- **A-4 をやり直して Apple アカウントにサインインし直したとき** は、証明書が変わることがあります。そのときはもう一度ここで取り込んでください。
+
+> **「Certificate not found, did you log into built-in SideStore?」と出るとき**(LiveContainer の[公式の説明](https://livecontainer.github.io/docs/installation/lc_sidestore)より):
+>
+> 1. SideStore の **Settings** を下までスクロールし、**Export Signing Certificate...** を押す
+> 2. パスワードを決めて、証明書を iPhone に保存する
+> 3. SideStore を終了して LiveContainer を開き、**Settings → Import Certificate** を押して **OK** を押す
+> 4. 2. で保存した証明書を選び、決めたパスワードを入れる
+
+### A-6. ふたばビューア改を入れる
 
 LiveContainer を開き、左上の **＋** から入れます。次のどちらかの方法で入れられます。
 (**ソースを登録して入れると、次の版からの更新が楽になります。** [[自動アップデート]] を参照)
@@ -130,7 +147,7 @@ LiveContainer を開き、左上の **＋** から入れます。次のどちら
 
 入ったら LiveContainer の一覧からふたばビューア改を起動します。
 
-### A-6. 期限の延長(7日ごと)
+### A-7. 期限の延長(7日ごと)
 
 LiveContainer と SideStore 自体は、無料アカウントの署名なので **7日** で期限が切れます。切れる前に iPhone だけで延長します(PC は不要)。
 
@@ -141,7 +158,7 @@ LiveContainer と SideStore 自体は、無料アカウントの署名なので 
 
 手で延長するのを忘れないように、**ショートカットで毎日自動で Refresh** させることもできます(下の「インストール後: ショートカットで毎日自動リフレッシュする」)。
 
-> **Refresh が通らないとき**: まず **A-4** の手順を最初からやり直してください。
+> **Refresh が通らないとき**: まず **A-4** の手順を最初からやり直してください(サインインし直したら **A-5** の証明書の取り込みも)。
 > LocalDevVPN の Connect のタイミングをずらすと通ることもあります。例えば **SideStore を開いたあと、SideStore を閉じずに LocalDevVPN へ切り替えて Connect し、SideStore に戻ってから Refresh** すると通ったことがあります。
 
 ---
@@ -210,7 +227,7 @@ App Store で次の2つを入れます(どちらも無料)。
 
 ### C-5. このあと
 
-ここから先は A と同じです。**A-3** から順に進めてください(SideStore の接続設定 → Anisette の設定とサインイン → ふたばビューア改を入れる → 期限の延長)。
+ここから先は A と同じです。**A-3** から順に進めてください(SideStore の接続設定 → Anisette の設定とサインイン → 証明書の取り込み → ふたばビューア改を入れる → 期限の延長)。
 
 - SideInstaller は、SideStore を入れるときに 503 にならない Client Info を設定してくれます。それでもサインインで 503 などが出るときは、**A-4** の手順を行ってください。
 
@@ -220,9 +237,9 @@ App Store で次の2つを入れます(どちらも無料)。
 
 ## インストール後: ショートカットで毎日自動リフレッシュする
 
-A・C で入れた LiveContainer + SideStore の **7日の期限の延長(A-6)** を、iPhone の **ショートカット** アプリで毎日決まった時刻に自動で行います。手で Refresh するのを忘れて期限が切れる、ということがなくなります。
+A・C で入れた LiveContainer + SideStore の **7日の期限の延長(A-7)** を、iPhone の **ショートカット** アプリで毎日決まった時刻に自動で行います。手で Refresh するのを忘れて期限が切れる、ということがなくなります。
 
-- **A-6 の手での Refresh が一度通ってから** 設定してください。手で通らない状態では、自動でも通りません。
+- **A-7 の手での Refresh が一度通ってから** 設定してください。手で通らない状態では、自動でも通りません。
 - 自動で行うのは Refresh だけです。Apple アカウントのサインインが切れたときや 503 が出たときは自動では直らないので、**A-4** の手順を行ってください。
 
 ### 1. ショートカットを作る
@@ -282,7 +299,9 @@ A・C で入れた LiveContainer + SideStore の **7日の期限の延長(A-6)**
 | SideStore の Refresh で Anisette Server のエラー | SideStore が Nightly 版でない、または Anisette の設定をしていない(A-1・A-4) |
 | サインインの直後に **Device Registration Error**(`DeviceEndpointNotInitialized`)と出る | LocalDevVPN がオフのまま。**Cancel を押さずに** LocalDevVPN を Connect し、SideStore に戻って **Retry** する |
 | SideStore の Refresh が Health Check の Ping で止まる | **Tunnel IP** が `10.7.0.0/32` になっていない(A-3) |
-| SideStore の Refresh が通らない | **A-4** の手順をやり直す。**LocalDevVPN** を Connect していない。Connect のタイミングをずらして試す(A-2・A-4・A-6)。自動リフレッシュがうまくいかないときは「ショートカットで毎日自動リフレッシュする」の表を見る |
+| SideStore の Refresh が通らない | **A-4** の手順をやり直す。**LocalDevVPN** を Connect していない。Connect のタイミングをずらして試す(A-2・A-4・A-7)。自動リフレッシュがうまくいかないときは「ショートカットで毎日自動リフレッシュする」の表を見る |
+| LiveContainer の中のふたばビューア改が起動できない | 証明書を LiveContainer に取り込んでいない(JIT-Less が動いていない)。サインインし直したあとは取り込み直しが必要(A-5) |
+| 「Certificate not found, did you log into built-in SideStore?」と出る | SideStore から証明書を書き出して LiveContainer で取り込む(A-5) |
 | C で siboot が進まない・ペアリングできない | LocalDevVPN を Connect していない、Wi-Fi に繋がっていない、a-Shell mini のローカルネットワークを許可していない、デベロッパモードがオフ。a-Shell mini で動かないときは a-Shell で試す(C-1〜C-3) |
 | C で SideInstaller が入らない | iOS が 27 より古い → A の方法にする |
 | 「信頼されていないデベロッパ」と出て開けない | 設定 → 一般 → VPNとデバイス管理 で信頼する |

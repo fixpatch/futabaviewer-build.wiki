@@ -3,31 +3,34 @@
 ふたばビューア改の iOS 版は App Store では配布していません。[Releases](https://github.com/fixpatch/futabaviewer-build/releases) にある **未署名の IPA**(`FutabaViewer-iOS-<版>.ipa`)を、自分の Apple アカウントで署名して入れます。
 
 - 対応 OS: **iOS 16.2 以上**
-- **Windows の PC が必要**です(最初のインストールに使います)
-- 使うもの: iLoader(PC、**2.4.3 以上**)、LiveContainer・SideStore(Nightly 版)・LocalDevVPN(iPhone)
+- **A・B は Windows の PC が必要**です(最初のインストールに使います)。**C は PC 不要**ですが **iOS 27 以上** が必要です
+- 使うもの:
+  - A・B: iLoader(PC、**2.4.3 以上**)、LiveContainer・SideStore(Nightly 版)・LocalDevVPN(iPhone)
+  - C: SideInstaller・a-Shell mini・LocalDevVPN(iPhone)、LiveContainer・SideStore(SideInstaller が入れる)
 
 > **2026年11月20日ごろから、以前の手順では入れられなくなっています。** Apple のサインイン用のサーバーが、iLoader・SideStore からのサインインに **503**(`503 Service Temporarily Unavailable` / `Invalid server response: unparseable format`)を返すようになったためです。また `sidestore.io` 系の Anisette サーバーが重く、Refresh が通らないことがあります。
 > このページはこれを避ける今の手順に書き直しています(参考: SideStore の issue [#1745](https://github.com/SideStore/SideStore/issues/1745)・[#1790](https://github.com/SideStore/SideStore/issues/1790))。
 
-## 2つの入れ方
+## 3つの入れ方
 
-| | A. LiveContainer + SideStore(おすすめ) | B. Import IPA で直接入れる |
-|---|---|---|
-| 期限 | **無制限**(ふたばビューア改を LiveContainer の中で動かす。LiveContainer / SideStore は iPhone だけで7日ごとに延長) | **7日**ごとに PC で入れ直しが必要 |
-| PC | 最初だけ | 期限が切れるたびに必要 |
-| 使う App ID | LiveContainer / SideStore のぶん | ふたばビューア改で **2個**(本体と共有シート) |
+| | A. LiveContainer + SideStore(おすすめ) | B. Import IPA で直接入れる | C. SideInstaller で iPhone だけで入れる(いちばん簡単) |
+|---|---|---|---|
+| 期限 | **無制限**(ふたばビューア改を LiveContainer の中で動かす。LiveContainer / SideStore は iPhone だけで7日ごとに延長) | **7日**ごとに PC で入れ直しが必要 | **無制限**(A と同じく LiveContainer の中で動かす) |
+| PC | 最初だけ | 期限が切れるたびに必要 | **不要** |
+| 対応 OS | iOS 16.2 以上 | iOS 16.2 以上 | **iOS 27 以上**(iOS 17.4〜26.x は PC で作るペアリングファイルが要るので、A のほうが簡単) |
+| 使う App ID | LiveContainer / SideStore のぶん | ふたばビューア改で **2個**(本体と共有シート) | SideInstaller と LiveContainer / SideStore のぶん |
 
 > **App ID について**: 無料の Apple アカウントで作れる App ID には数の上限があります。ふたばビューア改は本体(`jp.andosan.futabaviewer.kai`)と共有シート(`jp.andosan.futabaviewer.kai.share`)で **2個** 使います。B の方法で入れ直しを繰り返したり、他のアプリも入れていると上限に当たることがあります。
 
 ---
 
-## 準備(A・B 共通)
+## 準備(A・B 共通。C は 1. だけ)
 
 ### 1. 署名用の Apple アカウントを用意する
 
-- iLoader と SideStore へのサインインには、**普段使っている Apple アカウントとは別に作った専用のアカウント**を使うのがおすすめです。万一アカウントが停止(BAN)されても、普段のアカウントに影響が出ないようにするためです。
+- iLoader・SideInstaller と SideStore へのサインインには、**普段使っている Apple アカウントとは別に作った専用のアカウント**を使うのがおすすめです。万一アカウントが停止(BAN)されても、普段のアカウントに影響が出ないようにするためです。
 - ただし **名前・電話番号などの登録情報は本当のものを入れてください**(嘘の情報は避けてください)。
-- このアカウントで **iPhone 本体にサインインする必要はありません**。iLoader と SideStore でだけ使います。
+- このアカウントで **iPhone 本体にサインインする必要はありません**。iLoader・SideInstaller と SideStore でだけ使います。
 
 ### 2. iTunes を入れる(Microsoft Store 版は不可)
 
@@ -154,6 +157,65 @@ PC がいつでも使える人向けの簡単な方法です。**7日ごと**に
 
 ---
 
+## C. SideInstaller で iPhone だけで入れる(iOS 27 以上・いちばん簡単)
+
+[SideInstaller](https://github.com/FrizzleM/SideInstaller) は、PC の代わりに iPhone の中でペアリング・署名・インストールを行い、LiveContainer + SideStore を入れてくれるアプリです。入ったあとは A と同じ使い方になります。
+
+- **iOS 27 以上** と **Wi-Fi**(最初だけ)が必要です。
+- 準備は **1.**(署名用の Apple アカウント)だけです。準備 2〜5 は要りません。
+
+> **SideInstaller は公式の配布元以外から入れないでください。** 配布元は https://sideinstaller.net/ と https://github.com/FrizzleM/SideInstaller だけです。偽物は Apple アカウントのパスワードを盗む作りにできます。**「sideinstaller.com」は偽のサイトです。**
+
+### C-1. アプリを入れる
+
+App Store で次の2つを入れます(どちらも無料)。
+
+- [LocalDevVPN](https://apps.apple.com/app/id6755608044)
+- [a-Shell mini](https://apps.apple.com/app/id1543537943)(うまく動かないときは [a-Shell](https://apps.apple.com/app/id1473805438))
+
+### C-2. デベロッパモードをオンにする
+
+**設定 → プライバシーとセキュリティ → デベロッパモード** をオンにします(オンにすると再起動します)。
+
+- 項目が見当たらない場合は、C-3 でペアリングを待っているときに出てくるので、そのときにオンにしてください。
+
+### C-3. siboot で SideInstaller を入れる
+
+1. LocalDevVPN を開いて **Connect** します。
+2. a-Shell mini を開き、次の1行を貼り付けて Return を押します。
+
+   ```sh
+   curl -fsSL https://raw.githubusercontent.com/FrizzleM/siboot/main/ashell/install.sh | sh
+   ```
+
+3. ローカルネットワークへのアクセスを求められたら **許可** します。siboot の画面が開きます。
+4. **Install** タブで **SideInstaller** を選び、**Install** を押します。
+5. 初めてのときは、iPhone を iPhone 自身とペアリングします。
+   1. **Start pairing** を押します(ピクチャインピクチャに6桁のコードが出ます)。
+   2. **設定 → プライバシーとセキュリティ → デベロッパモード** を開き、一番下の **Pair with siboot** を押します。
+   3. iPhone のパスコードと、6桁のコードを入れます。
+   4. 設定にペアリングできたと出たら、a-Shell mini に戻ります。
+6. **準備 1.** の Apple アカウントのメールアドレス・パスワード・確認コードを入れます。
+7. 初めて開くときに「信頼されていないデベロッパ」と出たら、**設定 → 一般 → VPNとデバイス管理** で、そのアカウントを **信頼** してください。
+
+- siboot が動いている間は、a-Shell mini を開いたままにしてください。
+
+### C-4. SideInstaller で LiveContainer + SideStore を入れる
+
+1. LocalDevVPN を **Connect** したまま SideInstaller を開きます。
+2. **準備 1.** の Apple アカウントでサインインします。
+3. **Install SideStore + LiveContainer** を押します。Stable と Nightly を選べるときは **Nightly** を選んでください(A-1 と同じ理由です)。
+
+### C-5. このあと
+
+ここから先は A と同じです。**A-3** から順に進めてください(SideStore の接続設定 → Anisette の設定とサインイン → ふたばビューア改を入れる → 期限の延長)。
+
+- SideInstaller は、SideStore を入れるときに 503 にならない Client Info を設定してくれます。それでもサインインで 503 などが出るときは、**A-4** の手順を行ってください。
+
+> sideinstaller.net には企業向け証明書で SideInstaller を入れる方法(Legacy)も載っていますが、2026年12月時点で使える証明書がありません。上の siboot の方法を使ってください。
+
+---
+
 ## うまくいかないとき
 
 | 症状 | 原因と対処 |
@@ -166,9 +228,11 @@ PC がいつでも使える人向けの簡単な方法です。**7日ごと**に
 | サインインの直後に **Device Registration Error**(`DeviceEndpointNotInitialized`)と出る | LocalDevVPN がオフのまま。**Cancel を押さずに** LocalDevVPN を Connect し、SideStore に戻って **Retry** する |
 | SideStore の Refresh が Health Check の Ping で止まる | **Tunnel IP** が `10.7.0.0/32` になっていない(A-3) |
 | SideStore の Refresh が通らない | **A-4** の手順をやり直す。**LocalDevVPN** を Connect していない。Connect のタイミングをずらして試す(A-2・A-4・A-6) |
+| C で siboot が進まない・ペアリングできない | LocalDevVPN を Connect していない、Wi-Fi に繋がっていない、a-Shell mini のローカルネットワークを許可していない、デベロッパモードがオフ。a-Shell mini で動かないときは a-Shell で試す(C-1〜C-3) |
+| C で SideInstaller が入らない | iOS が 27 より古い → A の方法にする |
 | 「信頼されていないデベロッパ」と出て開けない | 設定 → 一般 → VPNとデバイス管理 で信頼する |
 | App ID の上限と言われる | 無料アカウントの上限。ふたばビューア改は2個使う。日を空けるか、A の方法にする |
 
 ---
 
-※ iLoader・SideStore・LiveContainer・LocalDevVPN はふたばビューア改とは別の配布物で、画面やメニューの名前は版によって変わることがあります。
+※ iLoader・SideInstaller・siboot・a-Shell・SideStore・LiveContainer・LocalDevVPN はふたばビューア改とは別の配布物で、画面やメニューの名前は版によって変わることがあります。
